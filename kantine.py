@@ -121,9 +121,10 @@ def fetch_menu():
                 dish_total_string = ''
                 for dishes in week_menu[day]:
                     dish = dishes['dish']
+                    price = dishes['price']
                     norwegian_day = weekday_translation[day]
                     dish_string = re.sub(r'[\.,]*\s*(fisk|v?ege?tar)\s?(og|eller|\/)\s?(fisk|v?ege?tar)', '', dish, flags=re.I)
-                    dish_total_string += f"{dish_string} | "
+                    dish_total_string += f"{dish_string} ({price}) | "
                 menu_dict[norwegian_day] = re.sub(r'\s\|\s$', '', dish_total_string)
 
 
