@@ -1,7 +1,6 @@
 #/usr/bin/env bash
 
-#TODAY=$(date +%d.%m)
-TODAY=$2
+TODAY=$(date +%d.%m)
 WINNERFILE="vinnertall.csv"
 MYNUMBER=$1
 IWON=0
