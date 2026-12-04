@@ -1,7 +1,7 @@
-#/usr/bin/env bash
+#!/usr/bin/env bash
 
 TODAY=$(date +%d.%m)
-WINNERFILE="vinnertall.csv"
+WINNERFILE="/home/larserik/bin/vinnertall.csv"
 MYNUMBER=$1
 IWON=0
 
@@ -9,7 +9,7 @@ function box() { local t="$1xxxx";local c="${2:-=}"; echo "${t//?/$c}"; echo "$c
 
 box "Vinnertall i Vind ILs julekalender $TODAY "
 if [[ -s $WINNERFILE ]]; then
-  WINNERS=$(grep $TODAY $WINNERFILE | cut -d';' -f2- | tr ';' '\n')
+  WINNERS=$(grep "$TODAY" $WINNERFILE | cut -d';' -f2- | tr ';' '\n')
   if [[ -n "$MYNUMBER" ]]; then
     echo "Ditt registrerte loddnummer er: $MYNUMBER"
     $(echo "$WINNERS" | grep -qoE "^$MYNUMBER\$") && IWON=1
