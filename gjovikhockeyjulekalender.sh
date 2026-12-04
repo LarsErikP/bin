@@ -1,4 +1,4 @@
-#/usr/bin/env bash
+#!/usr/bin/env bash
 
 SEARCH_TODAY=$(date +%-d)
 PRINT_TODAY=$(date +%d.%m)
@@ -9,7 +9,7 @@ IWON=0
 function box() { local t="$1xxxx";local c="${2:-=}"; echo "${t//?/$c}"; echo "$c $1 $c"; echo "${t//?/$c}"; }
 
 box "Vinnertall i Gjøvik Hockey's julekalender $PRINT_TODAY "
-WINNER=$(wget -q 'https://www.gjovikhockey.no/nyheter/pw3ght1wemnero3wm32ju7g7jsbjzx' -O - | grep -oE "Luke $SEARCH_TODAY:\s+[0-9]{1,4}" | head -n1 | awk '{ print $3 }')
+WINNER=$(wget -q "$URL" -O - | grep -oE "Luke $SEARCH_TODAY:\s+[0-9]{1,4}" | head -n1 | awk '{ print $3 }')
 if [[ -n $WINNER ]]; then
   if [[ -n "$MYNUMBER" ]]; then
     echo "Ditt registrerte loddnummer er: $MYNUMBER"
