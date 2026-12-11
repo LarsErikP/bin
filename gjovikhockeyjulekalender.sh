@@ -2,7 +2,7 @@
 
 SEARCH_TODAY=$(date +%-d)
 PRINT_TODAY=$(date +%d.%m)
-URL='https://www.gjovikhockey.no/nyheter/pw3ght1wemnero3wm32ju7g7jsbjzx'
+URL='https://www.gjovikhockey.no/nyheter/pw3ght1wemnero3wm32ju7g7jsbjzx-dck9a'
 MYNUMBER=$1
 IWON=0
 
